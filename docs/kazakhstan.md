@@ -30,3 +30,7 @@ One input price unit is one tiyn. Cash figures are therefore in tiyn, and derive
 1. Запустите тесты реплея и объясните, почему отмена заявки впереди улучшает позицию в очереди, но сама по себе не приводит к исполнению.
 2. Воспроизведите курс Нацбанка и сравните PPO с фиксированными котировками и правилом с перекосом по позиции.
 3. Покажите, как меняются исполнение, просадка и итоговый P&L при росте задержки. Укажите, какие выводы потребуют реальных заявок KASE и данных о комиссиях.
+
+## Volatility-aware follow-up
+
+Add `--avellaneda-stoikov` to the experiment command and use a fresh output directory. This repeats the eight held-out tapes and includes a policy that widens its quotes when recent midpoint variance increases. At 100 µs it earned **156.15 tiyn** in mean closeout P&L, compared with **93.36** for PPO and **380.78** for inventory skew. Its mean absolute inventory was **0.35 units** versus **0.76** for inventory skew. At 2 ms it had the highest mean cumulative inventory-penalized reward among the quoting policies. The previously published policy outcomes reproduced exactly with the same seeds and settings. [Additional results and per-session metrics](evidence/synthetic-kzt-volatility-baseline.json)

@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory, TemporaryFile
 import numpy as np
 
 from .feeds import FeedFormatError
-from .feeds.itch import ItchDecoder, framed_messages
+from .feeds.itch import NANOSECONDS_PER_DAY, ItchDecoder, framed_messages, message_timestamp
 from .feeds.pcap import PCAP_MAGIC, PCAPNG_MAGIC, mold_messages
 
 TAPE_ROW = struct.Struct("<7q")
@@ -38,6 +38,8 @@ class IngestSummary:
     dst_port: int | None
     price_currency: str = "USD"
     price_scale: int = 10_000
+    through_ns: int | None = None
+    stopped_at_cutoff: bool = False
 
 
 def convert(
@@ -48,6 +50,7 @@ def convert(
     source_format: str | None = None,
     dst_ip: str | None = None,
     dst_port: int | None = None,
+    through_ns: int | None = None,
 ) -> IngestSummary:
     """Validate and publish a single-symbol, sequential NumPy tape."""
     source, output = Path(source), Path(output)
@@ -61,9 +64,14 @@ def convert(
     ip_bytes = None if dst_ip is None else IPv4Address(dst_ip).packed
     if dst_port is not None and not 1 <= dst_port <= 65535:
         raise FeedFormatError("destination port must be between 1 and 65535")
+    if through_ns is not None and (
+        type(through_ns) is not int or not 0 <= through_ns < NANOSECONDS_PER_DAY
+    ):
+        raise FeedFormatError("through_ns must be an integer timestamp within the trading day")
 
     decoder = ItchDecoder(symbol)
     rows = 0
+    stopped_at_cutoff = False
     with TemporaryFile(dir=output.parent) as tape:
         try:
             with source.open("rb") as raw:
@@ -80,10 +88,17 @@ def convert(
                             raise FeedFormatError("destination filters require a PCAP input")
                         messages = framed_messages(stream)
                     else:
+                        if through_ns is not None:
+                            raise FeedFormatError(
+                                "through_ns requires a timestamp-ordered ITCH archive"
+                            )
                         messages = mold_messages(stream, dst_ip=ip_bytes, dst_port=dst_port)
 
                     for index, message in enumerate(messages, start=1):
                         try:
+                            if through_ns is not None and message_timestamp(message) > through_ns:
+                                stopped_at_cutoff = True
+                                break
                             row = decoder.consume(message)
                         except FeedFormatError as exc:
                             raise FeedFormatError(f"ITCH message {index}: {exc}") from exc
@@ -118,6 +133,8 @@ def convert(
         market_end_ns=decoder.market_end,
         dst_ip=dst_ip,
         dst_port=dst_port,
+        through_ns=through_ns,
+        stopped_at_cutoff=stopped_at_cutoff,
     )
 
 
@@ -131,6 +148,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=("itch", "pcap"), help="override format detection")
     parser.add_argument("--dst-ip", help="IPv4 destination filter for a PCAP")
     parser.add_argument("--dst-port", type=int, help="UDP destination port filter for a PCAP")
+    parser.add_argument(
+        "--through-ns",
+        type=int,
+        help="stop a timestamp-ordered ITCH archive at the inclusive exchange timestamp",
+    )
     options = parser.parse_args(argv)
     try:
         summary = convert(
@@ -140,6 +162,7 @@ def main(argv: list[str] | None = None) -> int:
             source_format=options.format,
             dst_ip=options.dst_ip,
             dst_port=options.dst_port,
+            through_ns=options.through_ns,
         )
     except (OSError, ValueError) as exc:
         parser.exit(2, f"ingest: {exc}\n")

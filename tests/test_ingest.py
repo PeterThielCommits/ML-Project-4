@@ -218,3 +218,26 @@ def test_cli_detects_symbol_without_directory_and_reports_metadata(tmp_path):
     assert manifest["price_scale"] == 10_000
     assert manifest["rows"] == 1
     assert manifest["market_start_ns"] is None
+
+
+def test_archive_cutoff_keeps_all_events_at_boundary(tmp_path):
+    source = tmp_path / "bounded.itch.gz"
+    output = tmp_path / "bounded.npy"
+    source.write_bytes(
+        gzip.compress(
+            framed(directory(3, b"TEST"), add(3, 10, 1), add(3, 10, 2), add(3, 11, 3))
+            + b"bad tail outside the requested interval"
+        )
+    )
+    summary = convert(source, output, symbol="TEST", through_ns=10)
+    assert summary.stopped_at_cutoff
+    assert summary.through_ns == 10
+    assert summary.last_timestamp_ns == 10
+    assert np.load(output, allow_pickle=False)[:, 5].tolist() == [1, 2]
+
+
+def test_archive_cutoff_cannot_skip_mold_transport_validation(tmp_path):
+    source = tmp_path / "feed.pcap"
+    source.write_bytes(pcap(packet(mold(1, add(3, 1, 1)))))
+    with pytest.raises(FeedFormatError, match="timestamp-ordered ITCH archive"):
+        convert(source, tmp_path / "out.npy", symbol="TEST", through_ns=2)

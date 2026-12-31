@@ -12,6 +12,8 @@ python -m steppe_mm.ingest raw/session.pcap data/capture-AAPL.npy \
 
 Create the output directory before conversion and substitute the capture's destination address and port. The converter detects classic PCAP by its magic bytes and reads gzip by magic bytes regardless of extension. `--format itch` or `--format pcap` selects a parser explicitly. JSON on stdout records the source path, symbol, row count, market-hours markers when present, capture filters, and currency scale.
 
+For timestamp-ordered raw archives, `--through-ns` stops after the inclusive exchange timestamp. It is useful with a bounded HTTP gzip prefix. Supply enough compressed data for the first frame beyond the boundary. The JSON field `stopped_at_cutoff` indicates whether that frame was observed. Bytes after the boundary are outside the validation window. See the [walk-forward data recipe](walk-forward.md).
+
 Raw files use a two-byte big-endian record length followed by one ITCH message. The PCAP reader accepts classic Ethernet captures, including VLAN tags, containing unfragmented IPv4 UDP. It uses the MoldUDP64 session header, first message sequence number and block count, checking continuity across messages, heartbeats, and end-of-session packets. A sequence gap, duplicate, reordering, mixed flow, or mixed session fails conversion. Select one ordered downstream flow from the start of the session. If a capture begins later, sequence continuity only covers the observed interval, and missing earlier visible orders can make the book incomplete. [Classic PCAP format](https://www.ietf.org/archive/id/draft-ietf-opsawg-pcap-07.html) · [Nasdaq MoldUDP64 specification](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/moldudp64.pdf)
 
 ## Tape contract

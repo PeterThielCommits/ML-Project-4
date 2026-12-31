@@ -67,6 +67,15 @@ def _order_id(raw: bytes) -> int:
     return order_id
 
 
+def message_timestamp(message: bytes) -> int:
+    if len(message) < 11:
+        raise FeedFormatError("truncated ITCH message header")
+    time_ns = int.from_bytes(message[5:11], "big")
+    if time_ns >= NANOSECONDS_PER_DAY:
+        raise FeedFormatError("ITCH timestamp is outside the trading day")
+    return time_ns
+
+
 class ItchDecoder:
     """Select one symbol and track enough live-order state to reject an invalid tape."""
 
@@ -124,7 +133,7 @@ class ItchDecoder:
         if self.locate != locate:
             return None
 
-        timestamp = self._timestamp(message)
+        timestamp = message_timestamp(message)
         if self.last_timestamp is not None and timestamp < self.last_timestamp:
             raise FeedFormatError("selected symbol timestamp moved backward")
 
@@ -149,13 +158,6 @@ class ItchDecoder:
                 raise FeedFormatError("order updates preceded identification of selected symbol")
             self.locate = locate
 
-    @staticmethod
-    def _timestamp(message: bytes) -> int:
-        time_ns = int.from_bytes(message[5:11], "big")
-        if time_ns >= NANOSECONDS_PER_DAY:
-            raise FeedFormatError("ITCH timestamp is outside the trading day")
-        return time_ns
-
     def _system_event(self, message: bytes) -> None:
         event = message[11:12]
         if event == b"O":
@@ -165,11 +167,11 @@ class ItchDecoder:
         elif event == b"Q":
             if self.market_start is not None:
                 raise FeedFormatError("multiple ITCH market-open events in one input")
-            self.market_start = self._timestamp(message)
+            self.market_start = message_timestamp(message)
         elif event == b"M":
             if self.market_end is not None:
                 raise FeedFormatError("multiple ITCH market-close events in one input")
-            self.market_end = self._timestamp(message)
+            self.market_end = message_timestamp(message)
         elif event == b"C":
             self.end_of_messages = True
 

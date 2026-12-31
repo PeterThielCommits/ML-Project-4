@@ -138,3 +138,19 @@ def test_walkforward_runs_expanding_folds_and_retains_checkpoints(tmp_path):
             )
     with pytest.raises(SystemExit, match="2"):
         main(argv)
+
+
+def test_failed_fold_does_not_publish_partial_study(tmp_path, monkeypatch):
+    path, _ = _manifest(tmp_path)
+    output = tmp_path / "study"
+
+    def fail_after_writing_staged_artifact(*args, output, **kwargs):
+        output.mkdir(parents=True)
+        (output / "report.json").write_text("{", encoding="utf-8")
+        raise OSError("interrupted fold")
+
+    monkeypatch.setattr("steppe_mm.walkforward.run_experiment", fail_after_writing_staged_artifact)
+    with pytest.raises(SystemExit, match="2"):
+        main([str(path), "--output", str(output)])
+    assert not output.exists()
+    assert not list(tmp_path.glob(".study-*"))

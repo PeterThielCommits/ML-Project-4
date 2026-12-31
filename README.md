@@ -11,6 +11,10 @@ Steppe MM replays exchange messages to reconstruct the displayed order book, the
 | Policy | Gymnasium and pybind11; Stable-Baselines3 PPO with a PyTorch MLP; separate passive offsets for bid and ask |
 | Evaluation | Chronological or independently seeded sessions; no-quote, fixed-touch, and inventory-skew controls; paired latency sweeps |
 
+## Results
+
+The historical path ran end to end on two AAPL extracts from Nasdaq's public archive. One trading date was used for training and a later date for a held-out opening-window smoke study. The separate synthetic USD/KZT experiment compared PPO with baselines on eight held-out sessions. Inventory skew earned the highest risk-penalized reward among the quoting policies in that experiment. [Results and reproducible commands](docs/results.md)
+
 ## Run the project
 
 Use Python 3.10 or newer and a C++20 compiler. On Linux, install the CPU build of PyTorch first if you only need CPU training.

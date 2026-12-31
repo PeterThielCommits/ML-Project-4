@@ -1,0 +1,12 @@
+{
+  "anchor_type": "official_daily_reference_for_synthetic_replay",
+  "date": "2025-01-15",
+  "currency": "USD",
+  "official_rate_kzt": "530.24",
+  "official_rate_quantity": 1,
+  "kzt_per_unit": "530.24",
+  "initial_mid_tiyn": 53024,
+  "tick_size_tiyn": 1,
+  "source_url": "https://nationalbank.kz/rss/get_rates.cfm?fdate=15.01.2025",
+  "xml_sha256": "af9f45c2cf9d346d93bef726dadc6d1aadbc06b598424cf716515cd2e2999787"
+}

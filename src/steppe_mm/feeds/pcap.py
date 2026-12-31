@@ -80,9 +80,7 @@ def _udp_payload(
     udp_offset = ip_offset + ip_header_size
     if len(frame) < udp_offset + 8:
         raise FeedFormatError("truncated UDP header")
-    source_port, destination_port, udp_size, _ = struct.unpack_from(
-        ">HHHH", frame, udp_offset
-    )
+    source_port, destination_port, udp_size, _ = struct.unpack_from(">HHHH", frame, udp_offset)
     if dst_port is not None and destination_port != dst_port:
         return None
     ip_size = int.from_bytes(frame[ip_offset + 2 : ip_offset + 4], "big")
@@ -93,9 +91,7 @@ def _udp_payload(
         raise FeedFormatError("truncated UDP payload")
 
     source = frame[ip_offset + 12 : ip_offset + 16]
-    return (source, destination, source_port, destination_port), frame[
-        udp_offset + 8 : udp_end
-    ]
+    return (source, destination, source_port, destination_port), frame[udp_offset + 8 : udp_end]
 
 
 def _message_blocks(payload: bytes, count: int) -> Iterator[bytes]:

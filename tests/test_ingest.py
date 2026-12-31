@@ -66,8 +66,7 @@ def packet(payload: bytes, port: int = 12345, vlan: bool = False) -> bytes:
 def pcap(*packets: bytes, endian: str = "<", nanoseconds: bool = False) -> bytes:
     magic = 0xA1B23C4D if nanoseconds else 0xA1B2C3D4
     return struct.pack(endian + "IHHIIII", magic, 2, 4, 0, 0, 65535, 1) + b"".join(
-        struct.pack(endian + "IIII", 1, 0, len(frame), len(frame)) + frame
-        for frame in packets
+        struct.pack(endian + "IIII", 1, 0, len(frame), len(frame)) + frame for frame in packets
     )
 
 
@@ -117,9 +116,7 @@ def test_conversion_preserves_order_lifecycle_and_market_bounds(tmp_path):
 
 
 @pytest.mark.parametrize(("endian", "nanoseconds"), [("<", False), (">", True)])
-def test_pcap_mold_filters_decodes_and_validates_control_packets(
-    tmp_path, endian, nanoseconds
-):
+def test_pcap_mold_filters_decodes_and_validates_control_packets(tmp_path, endian, nanoseconds):
     source = tmp_path / "feed.pcap"
     output = tmp_path / "test.npy"
     source.write_bytes(
@@ -135,9 +132,7 @@ def test_pcap_mold_filters_decodes_and_validates_control_packets(
         )
     )
 
-    summary = convert(
-        source, output, symbol="TEST", dst_port=12345, dst_ip="233.252.0.1"
-    )
+    summary = convert(source, output, symbol="TEST", dst_port=12345, dst_ip="233.252.0.1")
 
     assert summary.source_format == "pcap"
     np.testing.assert_array_equal(

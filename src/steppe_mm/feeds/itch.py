@@ -144,13 +144,9 @@ class ItchDecoder:
             raise FeedFormatError("symbol/locate mismatch in selected book")
         if stock == self.symbol:
             if locate == 0 or (self.locate is not None and self.locate != locate):
-                raise FeedFormatError(
-                    "invalid or conflicting stock locate for selected symbol"
-                )
+                raise FeedFormatError("invalid or conflicting stock locate for selected symbol")
             if locate in self.unrouted_updates:
-                raise FeedFormatError(
-                    "order updates preceded identification of selected symbol"
-                )
+                raise FeedFormatError("order updates preceded identification of selected symbol")
             self.locate = locate
 
     @staticmethod

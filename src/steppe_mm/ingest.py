@@ -54,11 +54,7 @@ def convert(
     if source.resolve() == output.resolve():
         raise FeedFormatError("input and output must be different files")
     symbol = symbol.strip().upper()
-    if (
-        not symbol
-        or len(symbol) > 8
-        or any(not 33 <= ord(char) <= 126 for char in symbol)
-    ):
+    if not symbol or len(symbol) > 8 or any(not 33 <= ord(char) <= 126 for char in symbol):
         raise FeedFormatError("symbol must be 1–8 visible ASCII characters")
     if source_format not in (None, "itch", "pcap"):
         raise FeedFormatError("format must be itch or pcap")
@@ -77,28 +73,20 @@ def convert(
                     if source_format is None:
                         magic = stream.peek(4)[:4]
                         source_format = (
-                            "pcap"
-                            if magic in PCAP_MAGIC or magic == PCAPNG_MAGIC
-                            else "itch"
+                            "pcap" if magic in PCAP_MAGIC or magic == PCAPNG_MAGIC else "itch"
                         )
                     if source_format == "itch":
                         if ip_bytes is not None or dst_port is not None:
-                            raise FeedFormatError(
-                                "destination filters require a PCAP input"
-                            )
+                            raise FeedFormatError("destination filters require a PCAP input")
                         messages = framed_messages(stream)
                     else:
-                        messages = mold_messages(
-                            stream, dst_ip=ip_bytes, dst_port=dst_port
-                        )
+                        messages = mold_messages(stream, dst_ip=ip_bytes, dst_port=dst_port)
 
                     for index, message in enumerate(messages, start=1):
                         try:
                             row = decoder.consume(message)
                         except FeedFormatError as exc:
-                            raise FeedFormatError(
-                                f"ITCH message {index}: {exc}"
-                            ) from exc
+                            raise FeedFormatError(f"ITCH message {index}: {exc}") from exc
                         if row is not None:
                             tape.write(TAPE_ROW.pack(*row))
                             rows += 1
@@ -140,13 +128,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("output", type=Path, help="destination NumPy tape")
     parser.add_argument("--symbol", required=True, help="Nasdaq stock symbol")
-    parser.add_argument(
-        "--format", choices=("itch", "pcap"), help="override format detection"
-    )
+    parser.add_argument("--format", choices=("itch", "pcap"), help="override format detection")
     parser.add_argument("--dst-ip", help="IPv4 destination filter for a PCAP")
-    parser.add_argument(
-        "--dst-port", type=int, help="UDP destination port filter for a PCAP"
-    )
+    parser.add_argument("--dst-port", type=int, help="UDP destination port filter for a PCAP")
     options = parser.parse_args(argv)
     try:
         summary = convert(

@@ -13,7 +13,7 @@ Steppe MM replays exchange messages to reconstruct the displayed order book, the
 
 ## Results
 
-The historical path ran end to end on two AAPL extracts from Nasdaq's public archive. One trading date was used for training and a later date for a held-out opening-window smoke study. The separate synthetic USD/KZT experiment compared PPO with baselines on eight held-out sessions. Inventory skew earned the highest risk-penalized reward among the quoting policies in that experiment. [Results and reproducible commands](docs/results.md)
+The AAPL walk-forward study covers five historical sessions, with three test dates and three independent PPO training seeds for each date. PPO earned the highest mean closeout P&L among quoting policies, which was negative at all four tested latencies. Its performance varied with the seed and day. In the synthetic USD/KZT study, the volatility-aware baseline took smaller positions than inventory skew and earned the highest mean inventory-penalized reward at 2 ms. [AAPL study](docs/walk-forward.md#measured-results) · [Kazakhstan study](docs/kazakhstan.md#volatility-aware-follow-up)
 
 ## Run the project
 
@@ -48,6 +48,7 @@ python -m steppe_mm.ingest raw/12302019.NASDAQ_ITCH50.gz data/2019-12-30-AAPL.np
 - [Feed formats, sample sources and event contract](docs/feed-format.md)
 - [Queue, latency, reward and accounting model](docs/simulator.md)
 - [PPO protocol and historical experiment commands](docs/experiments.md)
+- [Dated walk-forward study and volatility-aware baseline](docs/walk-forward.md)
 - [Kazakhstan FX and nFactorial community case study](docs/kazakhstan.md)
 - [Research plan](docs/research-plan.md)
 

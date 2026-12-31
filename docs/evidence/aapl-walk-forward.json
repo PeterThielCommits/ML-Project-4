@@ -1,0 +1,1355 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "symbol": "AAPL",
+    "manifest_sha256": "20eefa4f16aeb2efc858ac117b55d68976d2a69ba252a40c9298c9316a69291a",
+    "sessions": [
+      {
+        "date": "2019-01-30",
+        "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/01302019.NASDAQ_ITCH50.gz",
+        "session": "2019-01-30",
+        "event_count": 88404,
+        "sha256_normalized_events": "b0d4066c5a226731f071c8d3e1bbacce394ba12a89aec4998f57b8a19d031bc3",
+        "synthetic_seed": null,
+        "synthetic_initial_mid": null
+      },
+      {
+        "date": "2019-07-30",
+        "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/07302019.NASDAQ_ITCH50.gz",
+        "session": "2019-07-30",
+        "event_count": 45289,
+        "sha256_normalized_events": "d7b2eca6e6bd70174cd2105389a1513bdb6f20098fdb582ab88dbd46909b2f4f",
+        "synthetic_seed": null,
+        "synthetic_initial_mid": null
+      },
+      {
+        "date": "2019-08-30",
+        "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/08302019.NASDAQ_ITCH50.gz",
+        "session": "2019-08-30",
+        "event_count": 53915,
+        "sha256_normalized_events": "749bdb060da45495d9997ebf5d3fa5bb06541acea21cde250168de8a6f67be6a",
+        "synthetic_seed": null,
+        "synthetic_initial_mid": null
+      },
+      {
+        "date": "2019-10-30",
+        "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/10302019.NASDAQ_ITCH50.gz",
+        "session": "2019-10-30",
+        "event_count": 38762,
+        "sha256_normalized_events": "4609c194013b50120afafb3a4540794778cf81ad858142c9a81ae1432e8882ac",
+        "synthetic_seed": null,
+        "synthetic_initial_mid": null
+      },
+      {
+        "date": "2019-12-30",
+        "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/12302019.NASDAQ_ITCH50.gz",
+        "session": "2019-12-30",
+        "event_count": 44033,
+        "sha256_normalized_events": "ebc2a06d963e214911ddc2d38b7178bc01ee5522fd9771d303deef3ce6445fbe",
+        "synthetic_seed": null,
+        "synthetic_initial_mid": null
+      }
+    ]
+  },
+  "training": {
+    "seeds": [
+      17,
+      42,
+      101
+    ],
+    "latency_ns": 100000,
+    "total_steps": 8192,
+    "rollout_steps": 512,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "epochs": 5,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "entropy_coefficient": 0.01,
+    "clip_range": 0.2
+  },
+  "avellaneda_stoikov": {
+    "risk_aversion": 0.1,
+    "arrival_decay": 0.75,
+    "variance_alpha": 0.1,
+    "horizon_decisions": 10
+  },
+  "replay": {
+    "decision_events": 20,
+    "quote_size": 1,
+    "inventory_limit": 10,
+    "maker_fee": 0.0,
+    "liquidation_fee": 30.0,
+    "inventory_penalty": 0.05,
+    "tick_size": 100,
+    "start_ns": 34215000000000,
+    "end_ns": 34350000000000
+  },
+  "versions": {
+    "python": "3.12.14",
+    "stable-baselines3": "2.9.2",
+    "numpy": "2.6.0",
+    "gymnasium": "1.4.0",
+    "torch": "2.16.0+cpu"
+  },
+  "folds": [
+    {
+      "test_date": "2019-08-30",
+      "train_dates": [
+        "2019-01-30",
+        "2019-07-30"
+      ],
+      "runs": [
+        {
+          "seed": 17,
+          "actual_steps": 8192,
+          "report": "folds/2019-08-30/seed-17/report.json",
+          "checkpoint_sha256": "85194e5d84e7ddc773351f550df3c79a7d38c7168fa63ce7eb1f4fa0d11f0111"
+        },
+        {
+          "seed": 42,
+          "actual_steps": 8192,
+          "report": "folds/2019-08-30/seed-42/report.json",
+          "checkpoint_sha256": "52479058fd6221ba7223fe9a68177826f363e7cf985e38fb4aafbdf4eed1878e"
+        },
+        {
+          "seed": 101,
+          "actual_steps": 8192,
+          "report": "folds/2019-08-30/seed-101/report.json",
+          "checkpoint_sha256": "4b9c0fefa0f8dbd04210dd4ba9eb8151ef85cb0bd15943069f6a8eee60919433"
+        }
+      ]
+    },
+    {
+      "test_date": "2019-10-30",
+      "train_dates": [
+        "2019-01-30",
+        "2019-07-30",
+        "2019-08-30"
+      ],
+      "runs": [
+        {
+          "seed": 17,
+          "actual_steps": 8192,
+          "report": "folds/2019-10-30/seed-17/report.json",
+          "checkpoint_sha256": "5a527e00038b81d9f4bc3f98f5ee93c6cfb5176554906fed7d4069a2610dac23"
+        },
+        {
+          "seed": 42,
+          "actual_steps": 8192,
+          "report": "folds/2019-10-30/seed-42/report.json",
+          "checkpoint_sha256": "6e6dc7547ad2715077fc6acd7fccf7a3f79dbba6ce946333f0671b4f647921c3"
+        },
+        {
+          "seed": 101,
+          "actual_steps": 8192,
+          "report": "folds/2019-10-30/seed-101/report.json",
+          "checkpoint_sha256": "a9be6359e8fdbab33c750c048ca29a5ef223749ebac517231697b87a69d6c236"
+        }
+      ]
+    },
+    {
+      "test_date": "2019-12-30",
+      "train_dates": [
+        "2019-01-30",
+        "2019-07-30",
+        "2019-08-30",
+        "2019-10-30"
+      ],
+      "runs": [
+        {
+          "seed": 17,
+          "actual_steps": 8192,
+          "report": "folds/2019-12-30/seed-17/report.json",
+          "checkpoint_sha256": "7baeecf5f00f7702fc295d4b065ba2510f77b2b78c9a664136d62f4a253c893f"
+        },
+        {
+          "seed": 42,
+          "actual_steps": 8192,
+          "report": "folds/2019-12-30/seed-42/report.json",
+          "checkpoint_sha256": "ce248ab914e45e3541f0db245883a1edba52f39a60c0c2a8709d38e9ac415307"
+        },
+        {
+          "seed": 101,
+          "actual_steps": 8192,
+          "report": "folds/2019-12-30/seed-101/report.json",
+          "checkpoint_sha256": "8b6181abc0f33670cc2aaa2ac441c1bcbd2b25961053da2923babe45227e5cf4"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "latency_ns": 0,
+      "dates": [
+        {
+          "date": "2019-08-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -23260.0,
+                "42": -23260.0,
+                "101": -23260.0
+              },
+              "mean_liquidated_pnl": -23260.0,
+              "mean_reward": -5046.999999999909,
+              "mean_abs_inventory": 6.766084788029925,
+              "mean_marked_max_drawdown": 54700.0,
+              "mean_fill_events": 56.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -11460.0,
+                "42": -11460.0,
+                "101": -11460.0
+              },
+              "mean_liquidated_pnl": -11460.0,
+              "mean_reward": -554.8499999999894,
+              "mean_abs_inventory": 2.0254364089775563,
+              "mean_marked_max_drawdown": 15450.0,
+              "mean_fill_events": 40.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -9600.0,
+                "42": -5130.0,
+                "101": -24150.0
+              },
+              "mean_liquidated_pnl": -12960.0,
+              "mean_reward": -2265.2666666666128,
+              "mean_abs_inventory": 3.258187863674148,
+              "mean_marked_max_drawdown": 27500.0,
+              "mean_fill_events": 19.333333333333332
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -1330.0,
+                "42": -1330.0,
+                "101": -1330.0
+              },
+              "mean_liquidated_pnl": -1330.0,
+              "mean_reward": -290.99999999999477,
+              "mean_abs_inventory": 1.5032418952618454,
+              "mean_marked_max_drawdown": 3650.0,
+              "mean_fill_events": 27.0
+            }
+          }
+        },
+        {
+          "date": "2019-10-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -21250.0,
+                "42": -21250.0,
+                "101": -21250.0
+              },
+              "mean_liquidated_pnl": -21250.0,
+              "mean_reward": -638.4499999999999,
+              "mean_abs_inventory": 1.4428571428571428,
+              "mean_marked_max_drawdown": 29400.0,
+              "mean_fill_events": 99.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -9030.0,
+                "42": -9030.0,
+                "101": -9030.0
+              },
+              "mean_liquidated_pnl": -9030.0,
+              "mean_reward": -277.45000000000107,
+              "mean_abs_inventory": 1.2074829931972788,
+              "mean_marked_max_drawdown": 14850.0,
+              "mean_fill_events": 71.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -1560.0,
+                "42": 8830.0,
+                "101": -15300.0
+              },
+              "mean_liquidated_pnl": -2676.6666666666665,
+              "mean_reward": -2068.149999999974,
+              "mean_abs_inventory": 4.463265306122449,
+              "mean_marked_max_drawdown": 41833.333333333336,
+              "mean_fill_events": 10.333333333333334
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -3500.0,
+                "42": -3500.0,
+                "101": -3500.0
+              },
+              "mean_liquidated_pnl": -3500.0,
+              "mean_reward": -89.19999999999771,
+              "mean_abs_inventory": 0.7156462585034014,
+              "mean_marked_max_drawdown": 6000.0,
+              "mean_fill_events": 34.0
+            }
+          }
+        },
+        {
+          "date": "2019-12-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -18020.0,
+                "42": -18020.0,
+                "101": -18020.0
+              },
+              "mean_liquidated_pnl": -18020.0,
+              "mean_reward": -5511.699999999983,
+              "mean_abs_inventory": 7.30198300283286,
+              "mean_marked_max_drawdown": 54600.0,
+              "mean_fill_events": 90.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -19900.0,
+                "42": -19900.0,
+                "101": -19900.0
+              },
+              "mean_liquidated_pnl": -19900.0,
+              "mean_reward": -365.8000000000064,
+              "mean_abs_inventory": 1.2305949008498585,
+              "mean_marked_max_drawdown": 20250.0,
+              "mean_fill_events": 58.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": 9380.0,
+                "42": -2530.0,
+                "101": 25900.0
+              },
+              "mean_liquidated_pnl": 10916.666666666666,
+              "mean_reward": -2449.766666666666,
+              "mean_abs_inventory": 3.858734655335222,
+              "mean_marked_max_drawdown": 25000.0,
+              "mean_fill_events": 7.0
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -17130.0,
+                "42": -17130.0,
+                "101": -17130.0
+              },
+              "mean_liquidated_pnl": -17130.0,
+              "mean_reward": -908.9999999999726,
+              "mean_abs_inventory": 2.452124645892351,
+              "mean_marked_max_drawdown": 17600.0,
+              "mean_fill_events": 55.0
+            }
+          }
+        }
+      ],
+      "policies": {
+        "no_quotes": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": 0.0,
+          "mean_daily_reward": 0.0,
+          "mean_daily_abs_inventory": 0.0,
+          "mean_daily_marked_max_drawdown": 0.0,
+          "mean_daily_fill_events": 0.0
+        },
+        "fixed_touch": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -20843.333333333332,
+          "mean_daily_reward": -3732.3833333332973,
+          "mean_daily_abs_inventory": 5.1703083112399755,
+          "mean_daily_marked_max_drawdown": 46233.333333333336,
+          "mean_daily_fill_events": 81.66666666666667
+        },
+        "inventory_skew": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -13463.333333333334,
+          "mean_daily_reward": -399.36666666666565,
+          "mean_daily_abs_inventory": 1.487838101008231,
+          "mean_daily_marked_max_drawdown": 16850.0,
+          "mean_daily_fill_events": 56.333333333333336
+        },
+        "ppo": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -1573.3333333333333,
+          "mean_daily_reward": -2261.0611111110843,
+          "mean_daily_abs_inventory": 3.860062608377273,
+          "mean_daily_marked_max_drawdown": 31444.44444444445,
+          "mean_daily_fill_events": 12.222222222222221
+        },
+        "avellaneda_stoikov": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -7320.0,
+          "mean_daily_reward": -429.7333333333217,
+          "mean_daily_abs_inventory": 1.5570042665525328,
+          "mean_daily_marked_max_drawdown": 9083.333333333334,
+          "mean_daily_fill_events": 38.666666666666664
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": -1573.3333333333333,
+          "positive_differences": 1,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": -593.3333333333334,
+            "42": 390.0,
+            "101": -4516.666666666667
+          }
+        },
+        "fixed_touch": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 19270.0,
+          "positive_differences": 3,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 20250.0,
+            "42": 21233.333333333332,
+            "101": 16326.666666666666
+          }
+        },
+        "inventory_skew": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 11890.0,
+          "positive_differences": 2,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 12870.0,
+            "42": 13853.333333333334,
+            "101": 8946.666666666666
+          }
+        },
+        "avellaneda_stoikov": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 5746.666666666665,
+          "positive_differences": 2,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 6726.666666666667,
+            "42": 7710.0,
+            "101": 2803.3333333333335
+          }
+        }
+      }
+    },
+    {
+      "latency_ns": 100000,
+      "dates": [
+        {
+          "date": "2019-08-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -20360.0,
+                "42": -20360.0,
+                "101": -20360.0
+              },
+              "mean_liquidated_pnl": -20360.0,
+              "mean_reward": -3948.900000000054,
+              "mean_abs_inventory": 5.919201995012469,
+              "mean_marked_max_drawdown": 49500.0,
+              "mean_fill_events": 60.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -9260.0,
+                "42": -9260.0,
+                "101": -9260.0
+              },
+              "mean_liquidated_pnl": -9260.0,
+              "mean_reward": -532.8999999999884,
+              "mean_abs_inventory": 2.025935162094763,
+              "mean_marked_max_drawdown": 14550.0,
+              "mean_fill_events": 44.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -12130.0,
+                "42": -4430.0,
+                "101": -22950.0
+              },
+              "mean_liquidated_pnl": -13170.0,
+              "mean_reward": -1878.9166666666304,
+              "mean_abs_inventory": 3.029925187032419,
+              "mean_marked_max_drawdown": 27816.666666666668,
+              "mean_fill_events": 21.0
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": 770.0,
+                "42": 770.0,
+                "101": 770.0
+              },
+              "mean_liquidated_pnl": 770.0,
+              "mean_reward": -640.549999999997,
+              "mean_abs_inventory": 2.3376558603491273,
+              "mean_marked_max_drawdown": 3850.0,
+              "mean_fill_events": 33.0
+            }
+          }
+        },
+        {
+          "date": "2019-10-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -15320.0,
+                "42": -15320.0,
+                "101": -15320.0
+              },
+              "mean_liquidated_pnl": -15320.0,
+              "mean_reward": -545.2000000000007,
+              "mean_abs_inventory": 1.4421768707482994,
+              "mean_marked_max_drawdown": 25100.0,
+              "mean_fill_events": 100.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -6660.0,
+                "42": -6660.0,
+                "101": -6660.0
+              },
+              "mean_liquidated_pnl": -6660.0,
+              "mean_reward": -274.5000000000009,
+              "mean_abs_inventory": 1.2653061224489797,
+              "mean_marked_max_drawdown": 14600.0,
+              "mean_fill_events": 74.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -1560.0,
+                "42": 9300.0,
+                "101": -15300.0
+              },
+              "mean_liquidated_pnl": -2520.0,
+              "mean_reward": -2384.1000000000226,
+              "mean_abs_inventory": 4.742403628117914,
+              "mean_marked_max_drawdown": 42500.0,
+              "mean_fill_events": 10.666666666666666
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -3430.0,
+                "42": -3430.0,
+                "101": -3430.0
+              },
+              "mean_liquidated_pnl": -3430.0,
+              "mean_reward": -91.999999999998,
+              "mean_abs_inventory": 0.7482993197278912,
+              "mean_marked_max_drawdown": 6400.0,
+              "mean_fill_events": 35.0
+            }
+          }
+        },
+        {
+          "date": "2019-12-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -24830.0,
+                "42": -24830.0,
+                "101": -24830.0
+              },
+              "mean_liquidated_pnl": -24830.0,
+              "mean_reward": -6024.100000000014,
+              "mean_abs_inventory": 7.369971671388103,
+              "mean_marked_max_drawdown": 56200.0,
+              "mean_fill_events": 89.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -23900.0,
+                "42": -23900.0,
+                "101": -23900.0
+              },
+              "mean_liquidated_pnl": -23900.0,
+              "mean_reward": -632.9499999999807,
+              "mean_abs_inventory": 1.8827195467422095,
+              "mean_marked_max_drawdown": 24250.0,
+              "mean_fill_events": 60.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": 9520.0,
+                "42": -1100.0,
+                "101": 23200.0
+              },
+              "mean_liquidated_pnl": 10540.0,
+              "mean_reward": -2923.5166666666646,
+              "mean_abs_inventory": 4.661189801699717,
+              "mean_marked_max_drawdown": 29466.666666666668,
+              "mean_fill_events": 8.0
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -19930.0,
+                "42": -19930.0,
+                "101": -19930.0
+              },
+              "mean_liquidated_pnl": -19930.0,
+              "mean_reward": -949.2999999999756,
+              "mean_abs_inventory": 2.513314447592068,
+              "mean_marked_max_drawdown": 20400.0,
+              "mean_fill_events": 53.0
+            }
+          }
+        }
+      ],
+      "policies": {
+        "no_quotes": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": 0.0,
+          "mean_daily_reward": 0.0,
+          "mean_daily_abs_inventory": 0.0,
+          "mean_daily_marked_max_drawdown": 0.0,
+          "mean_daily_fill_events": 0.0
+        },
+        "fixed_touch": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -20170.0,
+          "mean_daily_reward": -3506.06666666669,
+          "mean_daily_abs_inventory": 4.910450179049624,
+          "mean_daily_marked_max_drawdown": 43600.0,
+          "mean_daily_fill_events": 83.0
+        },
+        "inventory_skew": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -13273.333333333334,
+          "mean_daily_reward": -480.1166666666566,
+          "mean_daily_abs_inventory": 1.7246536104286507,
+          "mean_daily_marked_max_drawdown": 17800.0,
+          "mean_daily_fill_events": 59.333333333333336
+        },
+        "ppo": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -1716.6666666666667,
+          "mean_daily_reward": -2395.511111111106,
+          "mean_daily_abs_inventory": 4.1445062056166835,
+          "mean_daily_marked_max_drawdown": 33261.11111111112,
+          "mean_daily_fill_events": 13.222222222222221
+        },
+        "avellaneda_stoikov": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -7530.0,
+          "mean_daily_reward": -560.6166666666569,
+          "mean_daily_abs_inventory": 1.866423209223029,
+          "mean_daily_marked_max_drawdown": 10216.666666666666,
+          "mean_daily_fill_events": 40.333333333333336
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": -1716.6666666666667,
+          "positive_differences": 1,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": -1390.0,
+            "42": 1256.6666666666667,
+            "101": -5016.666666666667
+          }
+        },
+        "fixed_touch": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 18453.333333333332,
+          "positive_differences": 3,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 18780.0,
+            "42": 21426.666666666668,
+            "101": 15153.333333333334
+          }
+        },
+        "inventory_skew": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 11556.666666666666,
+          "positive_differences": 2,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 11883.333333333334,
+            "42": 14530.0,
+            "101": 8256.666666666666
+          }
+        },
+        "avellaneda_stoikov": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 5813.333333333333,
+          "positive_differences": 2,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 6140.0,
+            "42": 8786.666666666666,
+            "101": 2513.3333333333335
+          }
+        }
+      }
+    },
+    {
+      "latency_ns": 500000,
+      "dates": [
+        {
+          "date": "2019-08-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -20990.0,
+                "42": -20990.0,
+                "101": -20990.0
+              },
+              "mean_liquidated_pnl": -20990.0,
+              "mean_reward": -4043.600000000057,
+              "mean_abs_inventory": 6.010972568578555,
+              "mean_marked_max_drawdown": 51700.0,
+              "mean_fill_events": 59.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -9130.0,
+                "42": -9130.0,
+                "101": -9130.0
+              },
+              "mean_liquidated_pnl": -9130.0,
+              "mean_reward": -259.29999999999717,
+              "mean_abs_inventory": 1.1660847880299252,
+              "mean_marked_max_drawdown": 11950.0,
+              "mean_fill_events": 45.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -12130.0,
+                "42": -3460.0,
+                "101": -23950.0
+              },
+              "mean_liquidated_pnl": -13180.0,
+              "mean_reward": -2283.8166666666125,
+              "mean_abs_inventory": 3.3029093931837075,
+              "mean_marked_max_drawdown": 27900.0,
+              "mean_fill_events": 21.333333333333332
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": 1570.0,
+                "42": 1570.0,
+                "101": 1570.0
+              },
+              "mean_liquidated_pnl": 1570.0,
+              "mean_reward": -635.1499999999995,
+              "mean_abs_inventory": 2.338653366583541,
+              "mean_marked_max_drawdown": 4300.0,
+              "mean_fill_events": 35.0
+            }
+          }
+        },
+        {
+          "date": "2019-10-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -2650.0,
+                "42": -2650.0,
+                "101": -2650.0
+              },
+              "mean_liquidated_pnl": -2650.0,
+              "mean_reward": -853.9499999999952,
+              "mean_abs_inventory": 3.0428571428571427,
+              "mean_marked_max_drawdown": 18000.0,
+              "mean_fill_events": 101.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -9430.0,
+                "42": -9430.0,
+                "101": -9430.0
+              },
+              "mean_liquidated_pnl": -9430.0,
+              "mean_reward": -226.74999999999918,
+              "mean_abs_inventory": 1.0020408163265306,
+              "mean_marked_max_drawdown": 16600.0,
+              "mean_fill_events": 75.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -4290.0,
+                "42": -1400.0,
+                "101": -14700.0
+              },
+              "mean_liquidated_pnl": -6796.666666666667,
+              "mean_reward": -2095.3499999999926,
+              "mean_abs_inventory": 4.768480725623583,
+              "mean_marked_max_drawdown": 44800.0,
+              "mean_fill_events": 11.666666666666666
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -3830.0,
+                "42": -3830.0,
+                "101": -3830.0
+              },
+              "mean_liquidated_pnl": -3830.0,
+              "mean_reward": -95.1999999999985,
+              "mean_abs_inventory": 0.7374149659863946,
+              "mean_marked_max_drawdown": 6800.0,
+              "mean_fill_events": 35.0
+            }
+          }
+        },
+        {
+          "date": "2019-12-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -30480.0,
+                "42": -30480.0,
+                "101": -30480.0
+              },
+              "mean_liquidated_pnl": -30480.0,
+              "mean_reward": -6399.200000000029,
+              "mean_abs_inventory": 7.741643059490085,
+              "mean_marked_max_drawdown": 57500.0,
+              "mean_fill_events": 90.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -21530.0,
+                "42": -21530.0,
+                "101": -21530.0
+              },
+              "mean_liquidated_pnl": -21530.0,
+              "mean_reward": -687.0999999999935,
+              "mean_abs_inventory": 2.0441926345609067,
+              "mean_marked_max_drawdown": 22550.0,
+              "mean_fill_events": 65.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": 14460.0,
+                "42": -1100.0,
+                "101": 19400.0
+              },
+              "mean_liquidated_pnl": 10920.0,
+              "mean_reward": -3721.0999999999826,
+              "mean_abs_inventory": 5.397167138810198,
+              "mean_marked_max_drawdown": 33250.0,
+              "mean_fill_events": 8.666666666666666
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -23730.0,
+                "42": -23730.0,
+                "101": -23730.0
+              },
+              "mean_liquidated_pnl": -23730.0,
+              "mean_reward": -1400.649999999988,
+              "mean_abs_inventory": 3.0702549575070823,
+              "mean_marked_max_drawdown": 23900.0,
+              "mean_fill_events": 59.0
+            }
+          }
+        }
+      ],
+      "policies": {
+        "no_quotes": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": 0.0,
+          "mean_daily_reward": 0.0,
+          "mean_daily_abs_inventory": 0.0,
+          "mean_daily_marked_max_drawdown": 0.0,
+          "mean_daily_fill_events": 0.0
+        },
+        "fixed_touch": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -18040.0,
+          "mean_daily_reward": -3765.5833333333608,
+          "mean_daily_abs_inventory": 5.598490923641928,
+          "mean_daily_marked_max_drawdown": 42400.0,
+          "mean_daily_fill_events": 83.33333333333333
+        },
+        "inventory_skew": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -13363.333333333334,
+          "mean_daily_reward": -391.0499999999966,
+          "mean_daily_abs_inventory": 1.4041060796391207,
+          "mean_daily_marked_max_drawdown": 17033.333333333332,
+          "mean_daily_fill_events": 61.666666666666664
+        },
+        "ppo": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -3018.888888888889,
+          "mean_daily_reward": -2700.0888888888626,
+          "mean_daily_abs_inventory": 4.489519085872495,
+          "mean_daily_marked_max_drawdown": 35316.666666666664,
+          "mean_daily_fill_events": 13.888888888888888
+        },
+        "avellaneda_stoikov": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -8663.333333333334,
+          "mean_daily_reward": -710.3333333333286,
+          "mean_daily_abs_inventory": 2.0487744300256727,
+          "mean_daily_marked_max_drawdown": 11666.666666666666,
+          "mean_daily_fill_events": 43.0
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": -3018.888888888889,
+          "positive_differences": 1,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": -653.3333333333334,
+            "42": -1986.6666666666667,
+            "101": -6416.666666666667
+          }
+        },
+        "fixed_touch": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 15021.111111111111,
+          "positive_differences": 2,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 17386.666666666668,
+            "42": 16053.333333333334,
+            "101": 11623.333333333334
+          }
+        },
+        "inventory_skew": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 10344.444444444443,
+          "positive_differences": 2,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 12710.0,
+            "42": 11376.666666666666,
+            "101": 6946.666666666667
+          }
+        },
+        "avellaneda_stoikov": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 5644.444444444444,
+          "positive_differences": 1,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 8010.0,
+            "42": 6676.666666666667,
+            "101": 2246.6666666666665
+          }
+        }
+      }
+    },
+    {
+      "latency_ns": 2000000,
+      "dates": [
+        {
+          "date": "2019-08-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -20490.0,
+                "42": -20490.0,
+                "101": -20490.0
+              },
+              "mean_liquidated_pnl": -20490.0,
+              "mean_reward": -2487.550000000044,
+              "mean_abs_inventory": 4.3396508728179555,
+              "mean_marked_max_drawdown": 47200.0,
+              "mean_fill_events": 59.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -15830.0,
+                "42": -15830.0,
+                "101": -15830.0
+              },
+              "mean_liquidated_pnl": -15830.0,
+              "mean_reward": -336.29999999999853,
+              "mean_abs_inventory": 1.2,
+              "mean_marked_max_drawdown": 18550.0,
+              "mean_fill_events": 41.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -13760.0,
+                "42": -5730.0,
+                "101": -24550.0
+              },
+              "mean_liquidated_pnl": -14680.0,
+              "mean_reward": -1582.1666666666742,
+              "mean_abs_inventory": 2.670989193682461,
+              "mean_marked_max_drawdown": 28533.333333333332,
+              "mean_fill_events": 22.666666666666668
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -4630.0,
+                "42": -4630.0,
+                "101": -4630.0
+              },
+              "mean_liquidated_pnl": -4630.0,
+              "mean_reward": -163.85000000000218,
+              "mean_abs_inventory": 0.7087281795511222,
+              "mean_marked_max_drawdown": 5350.0,
+              "mean_fill_events": 37.0
+            }
+          }
+        },
+        {
+          "date": "2019-10-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": 3380.0,
+                "42": 3380.0,
+                "101": 3380.0
+              },
+              "mean_liquidated_pnl": 3380.0,
+              "mean_reward": -2001.8499999999856,
+              "mean_abs_inventory": 5.070068027210884,
+              "mean_marked_max_drawdown": 14700.0,
+              "mean_fill_events": 92.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -13230.0,
+                "42": -13230.0,
+                "101": -13230.0
+              },
+              "mean_liquidated_pnl": -13230.0,
+              "mean_reward": -246.4999999999993,
+              "mean_abs_inventory": 0.7945578231292517,
+              "mean_marked_max_drawdown": 18200.0,
+              "mean_fill_events": 65.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": -3220.0,
+                "42": -4500.0,
+                "101": -11900.0
+              },
+              "mean_liquidated_pnl": -6540.0,
+              "mean_reward": -1864.0000000000016,
+              "mean_abs_inventory": 4.546031746031746,
+              "mean_marked_max_drawdown": 45300.0,
+              "mean_fill_events": 13.333333333333334
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -2430.0,
+                "42": -2430.0,
+                "101": -2430.0
+              },
+              "mean_liquidated_pnl": -2430.0,
+              "mean_reward": -67.69999999999966,
+              "mean_abs_inventory": 0.545578231292517,
+              "mean_marked_max_drawdown": 5400.0,
+              "mean_fill_events": 35.0
+            }
+          }
+        },
+        {
+          "date": "2019-12-30",
+          "policies": {
+            "no_quotes": {
+              "liquidated_pnl_by_seed": {
+                "17": 0.0,
+                "42": 0.0,
+                "101": 0.0
+              },
+              "mean_liquidated_pnl": 0.0,
+              "mean_reward": 0.0,
+              "mean_abs_inventory": 0.0,
+              "mean_marked_max_drawdown": 0.0,
+              "mean_fill_events": 0.0
+            },
+            "fixed_touch": {
+              "liquidated_pnl_by_seed": {
+                "17": -21910.0,
+                "42": -21910.0,
+                "101": -21910.0
+              },
+              "mean_liquidated_pnl": -21910.0,
+              "mean_reward": -5623.25,
+              "mean_abs_inventory": 7.281019830028328,
+              "mean_marked_max_drawdown": 50300.0,
+              "mean_fill_events": 87.0
+            },
+            "inventory_skew": {
+              "liquidated_pnl_by_seed": {
+                "17": -16630.0,
+                "42": -16630.0,
+                "101": -16630.0
+              },
+              "mean_liquidated_pnl": -16630.0,
+              "mean_reward": -283.75000000000017,
+              "mean_abs_inventory": 0.9875354107648725,
+              "mean_marked_max_drawdown": 19350.0,
+              "mean_fill_events": 59.0
+            },
+            "ppo": {
+              "liquidated_pnl_by_seed": {
+                "17": 27000.0,
+                "42": 9580.0,
+                "101": 20400.0
+              },
+              "mean_liquidated_pnl": 18993.333333333332,
+              "mean_reward": -3730.6999999999953,
+              "mean_abs_inventory": 5.76052880075543,
+              "mean_marked_max_drawdown": 32716.666666666668,
+              "mean_fill_events": 10.666666666666666
+            },
+            "avellaneda_stoikov": {
+              "liquidated_pnl_by_seed": {
+                "17": -26530.0,
+                "42": -26530.0,
+                "101": -26530.0
+              },
+              "mean_liquidated_pnl": -26530.0,
+              "mean_reward": -1774.2499999999734,
+              "mean_abs_inventory": 3.4623229461756373,
+              "mean_marked_max_drawdown": 27750.0,
+              "mean_fill_events": 53.0
+            }
+          }
+        }
+      ],
+      "policies": {
+        "no_quotes": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": 0.0,
+          "mean_daily_reward": 0.0,
+          "mean_daily_abs_inventory": 0.0,
+          "mean_daily_marked_max_drawdown": 0.0,
+          "mean_daily_fill_events": 0.0
+        },
+        "fixed_touch": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -13006.666666666666,
+          "mean_daily_reward": -3370.8833333333428,
+          "mean_daily_abs_inventory": 5.563579576685723,
+          "mean_daily_marked_max_drawdown": 37400.0,
+          "mean_daily_fill_events": 79.33333333333333
+        },
+        "inventory_skew": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -15230.0,
+          "mean_daily_reward": -288.84999999999934,
+          "mean_daily_abs_inventory": 0.9940310779647081,
+          "mean_daily_marked_max_drawdown": 18700.0,
+          "mean_daily_fill_events": 55.0
+        },
+        "ppo": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -742.2222222222226,
+          "mean_daily_reward": -2392.2888888888906,
+          "mean_daily_abs_inventory": 4.325849913489879,
+          "mean_daily_marked_max_drawdown": 35516.666666666664,
+          "mean_daily_fill_events": 15.555555555555557
+        },
+        "avellaneda_stoikov": {
+          "closeout_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_liquidated_pnl": -11196.666666666666,
+          "mean_daily_reward": -668.5999999999917,
+          "mean_daily_abs_inventory": 1.572209785673092,
+          "mean_daily_marked_max_drawdown": 12833.333333333334,
+          "mean_daily_fill_events": 41.666666666666664
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": -742.2222222222226,
+          "positive_differences": 1,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 3340.0,
+            "42": -216.66666666666666,
+            "101": -5350.0
+          }
+        },
+        "fixed_touch": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 12264.444444444443,
+          "positive_differences": 2,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 16346.666666666666,
+            "42": 12790.0,
+            "101": 7656.666666666667
+          }
+        },
+        "inventory_skew": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 14487.777777777776,
+          "positive_differences": 3,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 18570.0,
+            "42": 15013.333333333334,
+            "101": 9880.0
+          }
+        },
+        "avellaneda_stoikov": {
+          "paired_dates": 3,
+          "excluded_dates": 0,
+          "mean_daily_pnl_difference": 10454.444444444443,
+          "positive_differences": 1,
+          "mean_daily_pnl_difference_by_seed": {
+            "17": 14536.666666666666,
+            "42": 10980.0,
+            "101": 5846.666666666667
+          }
+        }
+      }
+    }
+  ]
+}

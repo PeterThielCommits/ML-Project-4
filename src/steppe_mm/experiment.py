@@ -15,6 +15,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from .metrics import EpisodeAccounting, EpisodeResult, paired_difference, summarize
+from .policies import DISABLED_OFFSET, AvellanedaStoikov, AvellanedaStoikovConfig
 
 if TYPE_CHECKING:
     from stable_baselines3 import PPO
@@ -23,7 +24,6 @@ if TYPE_CHECKING:
 
 Tape = NDArray[np.int64]
 Action = Callable[[NDArray[np.float32], dict], NDArray[np.int64]]
-DISABLED_OFFSET = 5
 
 
 @dataclass(frozen=True)
@@ -106,6 +106,15 @@ def _session(
     return Session(np.ascontiguousarray(tape), name, digest, synthetic_seed, synthetic_initial_mid)
 
 
+def load_tape(path: Path, name: str) -> Session:
+    """Load one historical tape and fingerprint its canonical event rows."""
+    tape = np.load(path, mmap_mode="r", allow_pickle=False)
+    if not isinstance(tape, np.ndarray):
+        tape.close()
+        raise TypeError(f"{path.name}: expected a single .npy array")
+    return _session(tape, name)
+
+
 def load_sessions(
     train_paths: Sequence[Path],
     test_paths: Sequence[Path],
@@ -121,17 +130,8 @@ def load_sessions(
         if not train_paths or not test_paths:
             raise ValueError("historical mode requires both train and test tapes")
 
-        def load(paths: Sequence[Path]) -> list[Session]:
-            sessions = []
-            for index, path in enumerate(paths):
-                tape = np.load(path, mmap_mode="r", allow_pickle=False)
-                if not isinstance(tape, np.ndarray):
-                    tape.close()
-                    raise TypeError(f"{path.name}: expected a single .npy array")
-                sessions.append(_session(tape, f"{index}:{path.name}"))
-            return sessions
-
-        train, test = load(train_paths), load(test_paths)
+        train = [load_tape(path, f"{i}:{path.name}") for i, path in enumerate(train_paths)]
+        test = [load_tape(path, f"{i}:{path.name}") for i, path in enumerate(test_paths)]
     else:
         from .synthetic import make_tape
 
@@ -228,7 +228,12 @@ def _train(sessions: list[Session], replay: Replay, config: Training, latency_ns
 
 
 def _evaluate(
-    model: "PPO", sessions: list[Session], replay: Replay, latency_ns: int, seed: int
+    model: "PPO",
+    sessions: list[Session],
+    replay: Replay,
+    latency_ns: int,
+    seed: int,
+    avellaneda_stoikov: AvellanedaStoikovConfig | None,
 ) -> dict:
     def ppo_action(observation: NDArray[np.float32], _info: dict) -> Tape:
         return np.asarray(model.predict(observation, deterministic=True)[0], dtype=np.int64)
@@ -245,6 +250,16 @@ def _evaluate(
             name: [evaluate_episode(env, action, index, seed) for index in range(len(sessions))]
             for name, action in policies.items()
         }
+        if avellaneda_stoikov is not None:
+            episodes["avellaneda_stoikov"] = [
+                evaluate_episode(
+                    env,
+                    AvellanedaStoikov(avellaneda_stoikov, replay.tick_size, replay.inventory_limit),
+                    index,
+                    seed,
+                )
+                for index in range(len(sessions))
+            ]
     finally:
         env.close()
     return {
@@ -276,6 +291,7 @@ def run_experiment(
     train_latency_ns: int,
     eval_latencies_ns: Sequence[int],
     output: Path,
+    avellaneda_stoikov: AvellanedaStoikovConfig | None = None,
 ) -> dict:
     try:
         import stable_baselines3
@@ -296,7 +312,8 @@ def run_experiment(
     try:
         model = _train(train, replay, config, train_latency_ns)
         scenarios = [
-            _evaluate(model, test, replay, latency, config.seed) for latency in eval_latencies_ns
+            _evaluate(model, test, replay, latency, config.seed, avellaneda_stoikov)
+            for latency in eval_latencies_ns
         ]
         report = {
             "schema_version": 1,
@@ -323,6 +340,8 @@ def run_experiment(
             },
             "scenarios": scenarios,
         }
+        if avellaneda_stoikov is not None:
+            report["avellaneda_stoikov"] = asdict(avellaneda_stoikov)
         output.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output, prefix=".experiment-") as temp:
             checkpoint = Path(temp) / "ppo.zip"
@@ -347,6 +366,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--train-tape", type=Path, action="append", default=[])
     parser.add_argument("--test-tape", type=Path, action="append", default=[])
     parser.add_argument("--seed", type=int, default=42, help="policy seed")
+    parser.add_argument(
+        "--avellaneda-stoikov", action="store_true", help="include volatility-aware baseline"
+    )
     parser.add_argument("--data-seed", type=int, help="synthetic seed, defaults to --seed")
     parser.add_argument("--train-sessions", type=int, default=8, help="synthetic mode")
     parser.add_argument("--test-sessions", type=int, default=5, help="synthetic mode")
@@ -416,6 +438,7 @@ def main(argv: list[str] | None = None) -> int:
             train_latency_ns=args.train_latency_ns,
             eval_latencies_ns=args.eval_latency_ns,
             output=args.output,
+            avellaneda_stoikov=AvellanedaStoikovConfig() if args.avellaneda_stoikov else None,
         )
     except (OSError, TypeError, ValueError) as error:
         parser.error(str(error))

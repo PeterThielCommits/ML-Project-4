@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "symbol": "AAPL",
+  "tick_size": 100,
+  "sessions": [
+    {
+      "date": "2019-01-30",
+      "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/01302019.NASDAQ_ITCH50.gz",
+      "tape": "../../data/2019-01-30-AAPL.npy",
+      "sha256_normalized_events": "b0d4066c5a226731f071c8d3e1bbacce394ba12a89aec4998f57b8a19d031bc3"
+    },
+    {
+      "date": "2019-07-30",
+      "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/07302019.NASDAQ_ITCH50.gz",
+      "tape": "../../data/2019-07-30-AAPL.npy",
+      "sha256_normalized_events": "d7b2eca6e6bd70174cd2105389a1513bdb6f20098fdb582ab88dbd46909b2f4f"
+    },
+    {
+      "date": "2019-08-30",
+      "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/08302019.NASDAQ_ITCH50.gz",
+      "tape": "../../data/2019-08-30-AAPL.npy",
+      "sha256_normalized_events": "749bdb060da45495d9997ebf5d3fa5bb06541acea21cde250168de8a6f67be6a"
+    },
+    {
+      "date": "2019-10-30",
+      "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/10302019.NASDAQ_ITCH50.gz",
+      "tape": "../../data/2019-10-30-AAPL.npy",
+      "sha256_normalized_events": "4609c194013b50120afafb3a4540794778cf81ad858142c9a81ae1432e8882ac"
+    },
+    {
+      "date": "2019-12-30",
+      "source": "https://emi.nasdaq.com/ITCH/Nasdaq%20ITCH/12302019.NASDAQ_ITCH50.gz",
+      "tape": "../../data/2019-12-30-AAPL.npy",
+      "sha256_normalized_events": "ebc2a06d963e214911ddc2d38b7178bc01ee5522fd9771d303deef3ce6445fbe"
+    }
+  ]
+}

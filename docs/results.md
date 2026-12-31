@@ -48,6 +48,10 @@ Using the full archives preserves the decision window and changes the input even
 
 In this single held-out opening window, PPO earned higher closeout P&L, while inventory skew generally incurred a smaller inventory penalty. At 100 µs, PPO filled eight times and inventory skew filled 60 times. The reported advantage is sensitive to the window, the small number of fills, and the counterfactual matching and fee assumptions. One training date and one evaluation date provide a smoke study of the pipeline. They cannot establish a general historical performance advantage.
 
+## Follow-up studies
+
+The AAPL walk-forward study adds three held-out windows and a fixed set of PPO seeds. The Kazakhstan follow-up compares the volatility-aware baseline on the original synthetic sessions. [AAPL walk-forward results](walk-forward.md#measured-results) · [Kazakhstan volatility baseline](kazakhstan.md#volatility-aware-follow-up)
+
 ## Native replay throughput
 
 The C++ benchmark processed one million generated events per trial, including periodic quote updates every 256 events. On the cloud runner's AMD EPYC 7763 with GCC 14.2 and a Release build, seven trials measured a median of **19.8 million events/s** and a range of **18.4–21.9 million events/s**. The benchmark reported 179,692 shadow fill events in its last trial. Timing starts after tape construction and the warm-up book, and excludes feed parsing, Python observation conversion and policy inference. [Benchmark command](../README.md#test-and-benchmark-the-native-loop)

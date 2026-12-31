@@ -26,6 +26,8 @@ python -m steppe_mm.experiment --output artifacts/historical \
 
 Set `--tick-size` in input price units. For a USD 0.01 price increment with ITCH's 1/10,000-dollar unit, it is 100. Fees and P&L use input price units. Use `--start-ns` and `--end-ns` to restrict decisions to a continuous market window. The replay still applies the earlier events needed to reconstruct its opening book. At each decision the reward subtracts the configured inventory penalty in ticks multiplied by inventory squared.
 
+For a dated manifest and expanding training windows, use the [walk-forward runner](walk-forward.md). Add `--avellaneda-stoikov` to include the volatility-aware comparator in a standalone run.
+
 ## Training and comparison
 
 PPO uses the PyTorch MLP policy in Stable-Baselines3, with one CPU thread and a recorded seed. Each action chooses a separate passive offset for bid and ask or disables a side. The simulator applies the same feature transforms in training and evaluation. Synthetic train and test tapes come from distinct deterministic seeds derived from `--data-seed`. It defaults to the policy's `--seed`. Fix `--data-seed` when comparing multiple policy seeds on the same sessions. Historical experiments should fix the date split and hyperparameters before evaluation.

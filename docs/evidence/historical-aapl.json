@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "data_source": "historical",
+  "training": {
+    "seed": 42,
+    "total_steps": 8192,
+    "rollout_steps": 512,
+    "batch_size": 64,
+    "learning_rate": 0.0003,
+    "epochs": 5,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "entropy_coefficient": 0.01,
+    "clip_range": 0.2,
+    "actual_steps": 8192,
+    "latency_ns": 100000,
+    "device": "cpu",
+    "cpu_threads": 1
+  },
+  "replay": {
+    "decision_events": 20,
+    "quote_size": 1,
+    "inventory_limit": 10,
+    "maker_fee": 0.0,
+    "liquidation_fee": 30.0,
+    "inventory_penalty": 0.05,
+    "tick_size": 100,
+    "start_ns": 34215000000000,
+    "end_ns": 34350000000000
+  },
+  "data": {
+    "train": [
+      {
+        "session": "0:2019-10-30-AAPL.npy",
+        "event_count": 38762,
+        "sha256_normalized_events": "4609c194013b50120afafb3a4540794778cf81ad858142c9a81ae1432e8882ac",
+        "synthetic_seed": null,
+        "synthetic_initial_mid": null
+      }
+    ],
+    "test": [
+      {
+        "session": "0:2019-12-30-AAPL.npy",
+        "event_count": 44033,
+        "sha256_normalized_events": "ebc2a06d963e214911ddc2d38b7178bc01ee5522fd9771d303deef3ce6445fbe",
+        "synthetic_seed": null,
+        "synthetic_initial_mid": null
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.12.14",
+    "stable-baselines3": "2.9.2",
+    "numpy": "2.6.0",
+    "gymnasium": "1.4.0",
+    "torch": "2.16.0+cpu"
+  },
+  "scenarios": [
+    {
+      "latency_ns": 0,
+      "policies": {
+        "no_quotes": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 0.0,
+            "mean_marked_pnl": 0.0,
+            "mean_marked_max_drawdown": 0.0,
+            "mean_decision_pnl_mean_over_sd": null,
+            "mean_abs_inventory": 0.0,
+            "max_abs_inventory": 0,
+            "total_fill_events": 0,
+            "total_traded_shares": 0,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 0.0,
+              "liquidated_pnl": 0.0,
+              "marked_max_drawdown": 0.0,
+              "decision_pnl_mean_over_sd": null,
+              "mean_abs_inventory": 0.0,
+              "max_abs_inventory": 0,
+              "final_inventory": 0,
+              "fill_events": 0,
+              "traded_shares": 0,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": 0.0
+            }
+          ]
+        },
+        "fixed_touch": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -18020.0,
+            "mean_marked_pnl": -16700.0,
+            "mean_marked_max_drawdown": 54600.0,
+            "mean_decision_pnl_mean_over_sd": -0.017186100051012627,
+            "mean_abs_inventory": 7.301983002832861,
+            "max_abs_inventory": 10,
+            "total_fill_events": 90,
+            "total_traded_shares": 90,
+            "total_rejected_quotes": 442
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -16700.0,
+              "liquidated_pnl": -18020.0,
+              "marked_max_drawdown": 54600.0,
+              "decision_pnl_mean_over_sd": -0.017186100051012627,
+              "mean_abs_inventory": 7.301983002832861,
+              "max_abs_inventory": 10,
+              "final_inventory": 4,
+              "fill_events": 90,
+              "traded_shares": 90,
+              "fees": 0.0,
+              "rejected_quotes": 442,
+              "reward": -5511.699999999983
+            }
+          ]
+        },
+        "inventory_skew": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -19900.0,
+            "mean_marked_pnl": -19900.0,
+            "mean_marked_max_drawdown": 20250.0,
+            "mean_decision_pnl_mean_over_sd": -0.11101306359834247,
+            "mean_abs_inventory": 1.2305949008498585,
+            "max_abs_inventory": 2,
+            "total_fill_events": 58,
+            "total_traded_shares": 58,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -19900.0,
+              "liquidated_pnl": -19900.0,
+              "marked_max_drawdown": 20250.0,
+              "decision_pnl_mean_over_sd": -0.11101306359834247,
+              "mean_abs_inventory": 1.2305949008498585,
+              "max_abs_inventory": 2,
+              "final_inventory": 0,
+              "fill_events": 58,
+              "traded_shares": 58,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": -365.8000000000064
+            }
+          ]
+        },
+        "ppo": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 14110.0,
+            "mean_marked_pnl": 15100.0,
+            "mean_marked_max_drawdown": 16350.0,
+            "mean_decision_pnl_mean_over_sd": 0.02987229223088784,
+            "mean_abs_inventory": 2.7371104815864022,
+            "max_abs_inventory": 5,
+            "total_fill_events": 7,
+            "total_traded_shares": 7,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 15100.0,
+              "liquidated_pnl": 14110.0,
+              "marked_max_drawdown": 16350.0,
+              "decision_pnl_mean_over_sd": 0.02987229223088784,
+              "mean_abs_inventory": 2.7371104815864022,
+              "max_abs_inventory": 5,
+              "final_inventory": 3,
+              "fill_events": 7,
+              "traded_shares": 7,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": -587.3500000000037
+            }
+          ]
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 14110.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "fixed_touch": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 32130.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "inventory_skew": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 34010.0,
+          "bootstrap_95_percent_interval": null
+        }
+      }
+    },
+    {
+      "latency_ns": 100000,
+      "policies": {
+        "no_quotes": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 0.0,
+            "mean_marked_pnl": 0.0,
+            "mean_marked_max_drawdown": 0.0,
+            "mean_decision_pnl_mean_over_sd": null,
+            "mean_abs_inventory": 0.0,
+            "max_abs_inventory": 0,
+            "total_fill_events": 0,
+            "total_traded_shares": 0,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 0.0,
+              "liquidated_pnl": 0.0,
+              "marked_max_drawdown": 0.0,
+              "decision_pnl_mean_over_sd": null,
+              "mean_abs_inventory": 0.0,
+              "max_abs_inventory": 0,
+              "final_inventory": 0,
+              "fill_events": 0,
+              "traded_shares": 0,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": 0.0
+            }
+          ]
+        },
+        "fixed_touch": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -24830.0,
+            "mean_marked_pnl": -24500.0,
+            "mean_marked_max_drawdown": 56200.0,
+            "mean_decision_pnl_mean_over_sd": -0.025086358891787976,
+            "mean_abs_inventory": 7.369971671388102,
+            "max_abs_inventory": 10,
+            "total_fill_events": 89,
+            "total_traded_shares": 89,
+            "total_rejected_quotes": 679
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -24500.0,
+              "liquidated_pnl": -24830.0,
+              "marked_max_drawdown": 56200.0,
+              "decision_pnl_mean_over_sd": -0.025086358891787976,
+              "mean_abs_inventory": 7.369971671388102,
+              "max_abs_inventory": 10,
+              "final_inventory": 1,
+              "fill_events": 89,
+              "traded_shares": 89,
+              "fees": 0.0,
+              "rejected_quotes": 679,
+              "reward": -6024.100000000014
+            }
+          ]
+        },
+        "inventory_skew": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -23900.0,
+            "mean_marked_pnl": -23900.0,
+            "mean_marked_max_drawdown": 24250.0,
+            "mean_decision_pnl_mean_over_sd": -0.1029691736028297,
+            "mean_abs_inventory": 1.8827195467422095,
+            "max_abs_inventory": 3,
+            "total_fill_events": 60,
+            "total_traded_shares": 60,
+            "total_rejected_quotes": 1
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -23900.0,
+              "liquidated_pnl": -23900.0,
+              "marked_max_drawdown": 24250.0,
+              "decision_pnl_mean_over_sd": -0.1029691736028297,
+              "mean_abs_inventory": 1.8827195467422095,
+              "max_abs_inventory": 3,
+              "final_inventory": 0,
+              "fill_events": 60,
+              "traded_shares": 60,
+              "fees": 0.0,
+              "rejected_quotes": 1,
+              "reward": -632.9499999999807
+            }
+          ]
+        },
+        "ppo": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 10180.0,
+            "mean_marked_pnl": 11500.0,
+            "mean_marked_max_drawdown": 22700.0,
+            "mean_decision_pnl_mean_over_sd": 0.019003773902988266,
+            "mean_abs_inventory": 3.5971671388101982,
+            "max_abs_inventory": 5,
+            "total_fill_events": 8,
+            "total_traded_shares": 8,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 11500.0,
+              "liquidated_pnl": 10180.0,
+              "marked_max_drawdown": 22700.0,
+              "decision_pnl_mean_over_sd": 0.019003773902988266,
+              "mean_abs_inventory": 3.5971671388101982,
+              "max_abs_inventory": 5,
+              "final_inventory": 4,
+              "fill_events": 8,
+              "traded_shares": 8,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": -1095.6499999999628
+            }
+          ]
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 10180.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "fixed_touch": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 35010.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "inventory_skew": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 34080.0,
+          "bootstrap_95_percent_interval": null
+        }
+      }
+    },
+    {
+      "latency_ns": 500000,
+      "policies": {
+        "no_quotes": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 0.0,
+            "mean_marked_pnl": 0.0,
+            "mean_marked_max_drawdown": 0.0,
+            "mean_decision_pnl_mean_over_sd": null,
+            "mean_abs_inventory": 0.0,
+            "max_abs_inventory": 0,
+            "total_fill_events": 0,
+            "total_traded_shares": 0,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 0.0,
+              "liquidated_pnl": 0.0,
+              "marked_max_drawdown": 0.0,
+              "decision_pnl_mean_over_sd": null,
+              "mean_abs_inventory": 0.0,
+              "max_abs_inventory": 0,
+              "final_inventory": 0,
+              "fill_events": 0,
+              "traded_shares": 0,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": 0.0
+            }
+          ]
+        },
+        "fixed_touch": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -30480.0,
+            "mean_marked_pnl": -28500.0,
+            "mean_marked_max_drawdown": 57500.0,
+            "mean_decision_pnl_mean_over_sd": -0.029157271038022514,
+            "mean_abs_inventory": 7.741643059490085,
+            "max_abs_inventory": 10,
+            "total_fill_events": 90,
+            "total_traded_shares": 90,
+            "total_rejected_quotes": 894
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -28500.0,
+              "liquidated_pnl": -30480.0,
+              "marked_max_drawdown": 57500.0,
+              "decision_pnl_mean_over_sd": -0.029157271038022514,
+              "mean_abs_inventory": 7.741643059490085,
+              "max_abs_inventory": 10,
+              "final_inventory": 6,
+              "fill_events": 90,
+              "traded_shares": 90,
+              "fees": 0.0,
+              "rejected_quotes": 894,
+              "reward": -6399.200000000029
+            }
+          ]
+        },
+        "inventory_skew": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -21530.0,
+            "mean_marked_pnl": -21200.0,
+            "mean_marked_max_drawdown": 22550.0,
+            "mean_decision_pnl_mean_over_sd": -0.08220499539022455,
+            "mean_abs_inventory": 2.0441926345609067,
+            "max_abs_inventory": 4,
+            "total_fill_events": 65,
+            "total_traded_shares": 65,
+            "total_rejected_quotes": 3
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -21200.0,
+              "liquidated_pnl": -21530.0,
+              "marked_max_drawdown": 22550.0,
+              "decision_pnl_mean_over_sd": -0.08220499539022455,
+              "mean_abs_inventory": 2.0441926345609067,
+              "max_abs_inventory": 4,
+              "final_inventory": 1,
+              "fill_events": 65,
+              "traded_shares": 65,
+              "fees": 0.0,
+              "rejected_quotes": 3,
+              "reward": -687.0999999999935
+            }
+          ]
+        },
+        "ppo": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 17520.0,
+            "mean_marked_pnl": 19500.0,
+            "mean_marked_max_drawdown": 28050.0,
+            "mean_decision_pnl_mean_over_sd": 0.023762014740483166,
+            "mean_abs_inventory": 4.755240793201133,
+            "max_abs_inventory": 7,
+            "total_fill_events": 10,
+            "total_traded_shares": 10,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 19500.0,
+              "liquidated_pnl": 17520.0,
+              "marked_max_drawdown": 28050.0,
+              "decision_pnl_mean_over_sd": 0.023762014740483166,
+              "mean_abs_inventory": 4.755240793201133,
+              "max_abs_inventory": 7,
+              "final_inventory": 6,
+              "fill_events": 10,
+              "traded_shares": 10,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": -1940.9499999999982
+            }
+          ]
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 17520.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "fixed_touch": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 48000.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "inventory_skew": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 39050.0,
+          "bootstrap_95_percent_interval": null
+        }
+      }
+    },
+    {
+      "latency_ns": 2000000,
+      "policies": {
+        "no_quotes": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 0.0,
+            "mean_marked_pnl": 0.0,
+            "mean_marked_max_drawdown": 0.0,
+            "mean_decision_pnl_mean_over_sd": null,
+            "mean_abs_inventory": 0.0,
+            "max_abs_inventory": 0,
+            "total_fill_events": 0,
+            "total_traded_shares": 0,
+            "total_rejected_quotes": 0
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 0.0,
+              "liquidated_pnl": 0.0,
+              "marked_max_drawdown": 0.0,
+              "decision_pnl_mean_over_sd": null,
+              "mean_abs_inventory": 0.0,
+              "max_abs_inventory": 0,
+              "final_inventory": 0,
+              "fill_events": 0,
+              "traded_shares": 0,
+              "fees": 0.0,
+              "rejected_quotes": 0,
+              "reward": 0.0
+            }
+          ]
+        },
+        "fixed_touch": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -21910.0,
+            "mean_marked_pnl": -19600.0,
+            "mean_marked_max_drawdown": 50300.0,
+            "mean_decision_pnl_mean_over_sd": -0.019428497974223663,
+            "mean_abs_inventory": 7.281019830028328,
+            "max_abs_inventory": 10,
+            "total_fill_events": 87,
+            "total_traded_shares": 87,
+            "total_rejected_quotes": 487
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -19600.0,
+              "liquidated_pnl": -21910.0,
+              "marked_max_drawdown": 50300.0,
+              "decision_pnl_mean_over_sd": -0.019428497974223663,
+              "mean_abs_inventory": 7.281019830028328,
+              "max_abs_inventory": 10,
+              "final_inventory": 7,
+              "fill_events": 87,
+              "traded_shares": 87,
+              "fees": 0.0,
+              "rejected_quotes": 487,
+              "reward": -5623.25
+            }
+          ]
+        },
+        "inventory_skew": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": -16630.0,
+            "mean_marked_pnl": -16300.0,
+            "mean_marked_max_drawdown": 19350.0,
+            "mean_decision_pnl_mean_over_sd": -0.07152955548705181,
+            "mean_abs_inventory": 0.9875354107648725,
+            "max_abs_inventory": 3,
+            "total_fill_events": 59,
+            "total_traded_shares": 59,
+            "total_rejected_quotes": 10
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": -16300.0,
+              "liquidated_pnl": -16630.0,
+              "marked_max_drawdown": 19350.0,
+              "decision_pnl_mean_over_sd": -0.07152955548705181,
+              "mean_abs_inventory": 0.9875354107648725,
+              "max_abs_inventory": 3,
+              "final_inventory": 1,
+              "fill_events": 59,
+              "traded_shares": 59,
+              "fees": 0.0,
+              "rejected_quotes": 10,
+              "reward": -283.75000000000017
+            }
+          ]
+        },
+        "ppo": {
+          "summary": {
+            "sessions": 1,
+            "liquidation_failures": 0,
+            "mean_liquidated_pnl": 27800.0,
+            "mean_marked_pnl": 31100.0,
+            "mean_marked_max_drawdown": 28750.0,
+            "mean_decision_pnl_mean_over_sd": 0.03016240733024049,
+            "mean_abs_inventory": 5.4997167138810195,
+            "max_abs_inventory": 10,
+            "total_fill_events": 14,
+            "total_traded_shares": 14,
+            "total_rejected_quotes": 117
+          },
+          "sessions": [
+            {
+              "session": "0:2019-12-30-AAPL.npy",
+              "decisions": 1765,
+              "marked_pnl": 31100.0,
+              "liquidated_pnl": 27800.0,
+              "marked_max_drawdown": 28750.0,
+              "decision_pnl_mean_over_sd": 0.03016240733024049,
+              "mean_abs_inventory": 5.4997167138810195,
+              "max_abs_inventory": 10,
+              "final_inventory": 10,
+              "fill_events": 14,
+              "traded_shares": 14,
+              "fees": 0.0,
+              "rejected_quotes": 117,
+              "reward": -2712.250000000007
+            }
+          ]
+        }
+      },
+      "ppo_minus_baselines": {
+        "no_quotes": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 27800.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "fixed_touch": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 49710.0,
+          "bootstrap_95_percent_interval": null
+        },
+        "inventory_skew": {
+          "paired_sessions": 1,
+          "excluded_sessions": 0,
+          "mean_pnl_difference": 44430.0,
+          "bootstrap_95_percent_interval": null
+        }
+      }
+    }
+  ],
+  "checkpoint": {
+    "file": "ppo.zip",
+    "sha256": "ed6712d09d63fba328914b393700a74dc64e71ab332d41bfb0d55875471ede16"
+  }
+}

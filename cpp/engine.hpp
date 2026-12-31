@@ -55,7 +55,8 @@ public:
                     double maker_fee = 0.0, std::size_t start_index = 0);
 
     void advance_to(std::size_t target);
-    void quote(std::optional<Integer> bid, std::optional<Integer> ask);
+    void quote(std::optional<Integer> bid, std::optional<Integer> ask,
+               std::optional<Integer> submitted_at = std::nullopt);
     void reset(std::size_t start_index = 0);
     [[nodiscard]] State state() const;
     [[nodiscard]] std::optional<double> liquidation_value() const;
@@ -112,6 +113,7 @@ private:
     Orders orders_;
     std::array<std::optional<Quote>, 2> quotes_;
     std::deque<Request> requests_;
+    Integer last_submission_{};
     State state_;
 };
 

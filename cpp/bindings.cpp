@@ -88,6 +88,7 @@ PYBIND11_MODULE(_native, module) {
              py::call_guard<py::gil_scoped_release>(),
              "Replay up to the exclusive event index.")
         .def("quote", &Engine::quote, py::arg("bid"), py::arg("ask"),
+             py::arg("submitted_at") = std::nullopt,
              py::call_guard<py::gil_scoped_release>(),
              "Submit a delayed desired bid and ask. None cancels that side.")
         .def("reset", &Engine::reset, py::arg("start_index") = 0,

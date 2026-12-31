@@ -138,9 +138,11 @@ class MarketMakingEnv(gym.Env):
         bid = state["bid"] - int(action[0]) * self.tick_size
         ask = state["ask"] + int(action[1]) * self.tick_size
         valid_touch = self._two_sided(state)
+        submitted_at = max(state["timestamp"], self.start_ns or 0)
         self._engine.quote(
             bid if valid_touch and action[0] < 5 and bid > 0 else None,
             ask if valid_touch and action[1] < 5 and ask <= np.iinfo(np.int64).max else None,
+            submitted_at,
         )
         target = min(state["index"] + self.decision_events, self._stop)
         self._engine.advance_to(target)

@@ -22,7 +22,7 @@ Order flow remains exogenous. An inferred fill is booked in the strategy ledger 
 
 A policy observes the post-event state, then submits separate desired bid and ask prices. Each side has five offsets behind the recorded touch, from zero through four ticks, and a disabled state. Requests arrive after the configured number of nanoseconds. The old quote can still fill while a cancel or replacement is in transit. Historical events stamped at the same time as an arrival take precedence. A new quote marketable against the recorded opposing touch is rejected. When the policy sees a missing or crossed touch, it requests cancellation of both sides.
 
-The C++ engine advances through batches of events and releases Python's GIL during replay. A batch boundary is defined by the number of events, so wall-clock decision intervals vary with activity. Historical runs can set an explicit timestamp window. The earlier events are replayed with no strategy trades to establish the opening state.
+The C++ engine advances through batches of events and releases Python's GIL during replay. A batch boundary is defined by the number of events, so wall-clock decision intervals vary with activity. Historical runs can set an explicit timestamp window. The earlier events are replayed with no strategy trades to establish the opening state. If the last warm-up event predates the window boundary, the first quote uses the window boundary as its submission time.
 
 The policy receives normalized inventory, spread, displayed touch imbalance, last decision-mid movement, per-side queue ahead, per-side offset from the current touch, and active-quote and two-sided-book indicators. A missing or crossed book carries the last valid mid for interim accounting.
 

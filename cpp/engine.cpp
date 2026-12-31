@@ -46,6 +46,7 @@ void Engine::reset(std::size_t start_index) {
     orders_.clear();
     quotes_ = {};
     requests_.clear();
+    last_submission_ = 0;
     state_ = {};
     replay_to(start_index);
 }
@@ -69,15 +70,22 @@ void Engine::replay_to(std::size_t target) {
     drain_after_tie();
 }
 
-void Engine::quote(std::optional<Integer> bid, std::optional<Integer> ask) {
+void Engine::quote(std::optional<Integer> bid, std::optional<Integer> ask,
+                   std::optional<Integer> submitted_at) {
     if ((bid && *bid <= 0) || (ask && *ask <= 0) || (bid && ask && *bid >= *ask)) {
         throw std::invalid_argument("quote prices must be positive with bid below ask");
     }
     const std::scoped_lock lock(mutex_);
-    if (latency_ns_ > std::numeric_limits<Integer>::max() - state_.timestamp) {
+    const auto time = submitted_at.value_or(state_.timestamp);
+    if (time < state_.timestamp || time < last_submission_ ||
+        (state_.index < events_.size() && time > events_[state_.index].timestamp)) {
+        throw std::invalid_argument("submission timestamp is outside the current replay interval");
+    }
+    if (latency_ns_ > std::numeric_limits<Integer>::max() - time) {
         throw std::invalid_argument("quote arrival exceeds the clock range");
     }
-    requests_.push_back({state_.timestamp + latency_ns_, bid, ask});
+    requests_.push_back({time + latency_ns_, bid, ask});
+    last_submission_ = time;
     drain_after_tie();
 }
 

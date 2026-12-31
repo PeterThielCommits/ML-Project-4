@@ -59,3 +59,23 @@ def test_seeded_generation_is_valid_and_gym_contract_holds():
     assert np.all(np.diff(tape[:, 0]) >= 0)
     assert np.all(tape[:, 3] % 5 == 0)
     check_env(MarketMakingEnv([tape], tick_size=5), skip_render_check=True)
+
+
+def test_first_window_quote_latency_starts_at_window_boundary():
+    tape = np.array(
+        [
+            [1, 0, 1, 100, 1, 1, 0],
+            [2, 0, -1, 102, 2, 2, 0],
+            [90, 0, 1, 99, 2, 3, 0],
+            [102, 2, 0, 0, 0, 1, 0],
+            [105, 3, 0, 0, 1, 3, 0],
+            [115, 0, 1, 99, 1, 4, 0],
+        ],
+        dtype=np.int64,
+    )
+    env = MarketMakingEnv([tape], start_ns=100, latency_ns=10)
+    _, info = env.reset()
+    assert info["timestamp"] == 90
+    _, _, terminated, _, info = env.step(np.array([0, 5]))
+    assert terminated
+    assert info["fills"] == 0
